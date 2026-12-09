@@ -722,7 +722,7 @@ body {
   border-radius: 50%;
   object-fit: cover;
   opacity: 0;
-  transition: opacity 1.15s ease-in-out;
+  transition: opacity 4s linear;
 }
 
 .avatar-img.is-visible {

@@ -66,7 +66,7 @@ if (avatarImgs.length > 0) {
     avatarImgs.forEach((img, idx) => {
       img.classList.toggle("is-visible", idx === activeIdx);
     });
-  }, 2600);
+  }, 4000);
 }
 
 // Efeito dinâmico de digitar, apagar e reescrever
