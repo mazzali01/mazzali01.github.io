@@ -38,13 +38,27 @@
         <div class="hero-content">
           <div class="hero-identity">
             <div class="avatar-ring">
-              <img
-                src="perfil.jpeg"
-                alt="Foto de Luna Mazali"
-                class="avatar-img"
-                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-              />
-              <div class="avatar-fallback mono" style="display: none;">LM</div>
+              <div class="avatar-stack">
+                <img
+                  src="perfil.jpeg"
+                  alt="Foto de Luna Mazali"
+                  class="avatar-img is-visible"
+                  data-avatar-idx="0"
+                />
+                <img
+                  src="perfil1.jpeg"
+                  alt="Foto de Luna Mazali"
+                  class="avatar-img"
+                  data-avatar-idx="1"
+                />
+                <img
+                  src="perfil2.jpg"
+                  alt="Foto de Luna Mazali"
+                  class="avatar-img"
+                  data-avatar-idx="2"
+                />
+                <div class="avatar-fallback mono" id="avatar-fallback" style="display: none;">LM</div>
+              </div>
             </div>
 
             <div class="hero-heading">
@@ -245,7 +259,7 @@
             <div class="timeline-marker"></div>
             <div class="timeline-content">
               <span class="timeline-date mono">ATUAL</span>
-              <h3>Estagiária em Dados &amp; Inteligência Artificial</h3>
+              <h3>Estágio em Dados &amp; Inteligência Artificial</h3>
               <p class="timeline-org">Itaú Unibanco</p>
               <ul>
                 <li>Desenvolvimento de pipelines e rotinas analíticas com <strong>Python, Pandas, NumPy e SQL Analítico</strong>.</li>
@@ -262,7 +276,7 @@
             <div class="timeline-marker"></div>
             <div class="timeline-content">
               <span class="timeline-date mono">EXPERIÊNCIA ANTERIOR</span>
-              <h3>Desenvolvimento Backend &amp; Banco de Dados</h3>
+              <h3>Estágio em Desenvolvimento Backend &amp; Banco de Dados</h3>
               <p class="timeline-org">Desosp // Sistemas Corporativos &amp; Integrações</p>
               <ul>
                 <li>Desenvolvimento de regras de negócio, procedures e consultas otimizadas em <strong>Oracle DB e PL/SQL</strong>.</li>

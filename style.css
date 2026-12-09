@@ -705,13 +705,28 @@ body {
   box-shadow: 0 0 24px rgba(255, 255, 255, 0.08);
 }
 
+.avatar-stack {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  background: var(--surface);
+}
+
 .avatar-img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   border-radius: 50%;
   object-fit: cover;
-  display: block;
-  background: var(--surface);
+  opacity: 0;
+  transition: opacity 1.15s ease-in-out;
+}
+
+.avatar-img.is-visible {
+  opacity: 1;
 }
 
 .avatar-fallback {

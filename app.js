@@ -31,6 +31,44 @@ if (copyEmailBtn && emailText) {
   });
 }
 
+// Transição fade entre perfil.jpeg -> perfil1.jpeg -> perfil2.jpg -> perfil1.jpeg
+const avatarImgs = Array.from(document.querySelectorAll(".avatar-img"));
+const avatarFallback = document.getElementById("avatar-fallback");
+
+if (avatarImgs.length > 0) {
+  const loadedState = [true, true, true];
+
+  avatarImgs.forEach((img, idx) => {
+    img.addEventListener("error", () => {
+      loadedState[idx] = false;
+      img.style.display = "none";
+
+      if (!loadedState.some(Boolean) && avatarFallback) {
+        avatarFallback.style.display = "flex";
+      }
+    });
+  });
+
+  // Sequência garantida: 0 -> 1 -> 2 -> 1 -> (repete 0)
+  const sequence = [0, 1, 2, 1];
+  let step = 0;
+
+  setInterval(() => {
+    const available = sequence.filter((idx) => loadedState[idx]);
+    if (available.length <= 1) return;
+
+    step = (step + 1) % sequence.length;
+    while (!loadedState[sequence[step]]) {
+      step = (step + 1) % sequence.length;
+    }
+
+    const activeIdx = sequence[step];
+    avatarImgs.forEach((img, idx) => {
+      img.classList.toggle("is-visible", idx === activeIdx);
+    });
+  }, 2600);
+}
+
 // Efeito dinâmico de digitar, apagar e reescrever
 const typedEl = document.getElementById("typed-role");
 const roles = [
