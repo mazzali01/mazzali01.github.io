@@ -91,7 +91,7 @@ if (avatarImgs.length > 0) {
   }, 4000);
 }
 
-// Efeito dinâmico de digitar, apagar e reescrever
+// Efeito dinâmico: mantém "Estudante de " entre os cursos e apaga tudo nas demais frases
 const typedEl = document.getElementById("typed-role");
 const roles = [
   "Estudante de Ciência e Tecnologia",
@@ -101,22 +101,36 @@ const roles = [
   "Apaixonada por Machine Learning",
   "Desenvolvedora de Sistemas",
 ];
+const SHARED_PREFIX = "Estudante de ";
 
 if (typedEl) {
   let roleIndex = 0;
   let charIndex = roles[0].length;
   let isDeleting = true;
 
+  function getStopIndex(currentText, nextText) {
+    if (
+      currentText.startsWith(SHARED_PREFIX) &&
+      nextText.startsWith(SHARED_PREFIX)
+    ) {
+      return SHARED_PREFIX.length;
+    }
+    return 0;
+  }
+
   function typeLoop() {
     const currentText = roles[roleIndex];
+    const nextIndex = (roleIndex + 1) % roles.length;
+    const nextText = roles[nextIndex];
 
     if (isDeleting) {
+      const stopAt = getStopIndex(currentText, nextText);
       charIndex--;
       typedEl.textContent = currentText.substring(0, charIndex);
 
-      if (charIndex === 0) {
+      if (charIndex <= stopAt) {
         isDeleting = false;
-        roleIndex = (roleIndex + 1) % roles.length;
+        roleIndex = nextIndex;
         setTimeout(typeLoop, 380);
         return;
       }
