@@ -9,6 +9,7 @@
   --muted: #a1a1aa;
   --subtle: #71717a;
   --accent: #ffffff;
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
   --rgb-gradient: linear-gradient(
     90deg,
     #ff0055 0%,
@@ -134,6 +135,11 @@ footer {
   text-decoration: none;
   font-weight: 700;
   font-size: 0.95rem;
+  transition: opacity 0.35s var(--ease-smooth);
+}
+
+.brand:hover {
+  opacity: 0.8;
 }
 
 .cursor {
@@ -150,7 +156,7 @@ footer {
   text-decoration: none;
   font-size: 0.9rem;
   font-weight: 500;
-  transition: color 0.15s;
+  transition: color 0.35s var(--ease-smooth);
 }
 
 .nav-links a:hover {
@@ -166,6 +172,7 @@ footer {
   padding: 6px 12px;
   font-size: 0.75rem;
   cursor: pointer;
+  transition: border-color 0.35s var(--ease-smooth), background-color 0.35s var(--ease-smooth);
 }
 
 /* HERO */
@@ -188,7 +195,6 @@ footer {
   margin-bottom: 18px;
 }
 
-/* Borda branca sólida na foto */
 .avatar-ring {
   width: 96px;
   height: 96px;
@@ -197,6 +203,12 @@ footer {
   background: #ffffff;
   flex-shrink: 0;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
+  transition: transform 0.45s var(--ease-smooth), box-shadow 0.45s var(--ease-smooth);
+}
+
+.avatar-ring:hover {
+  transform: scale(1.03);
+  box-shadow: 0 14px 34px rgba(255, 255, 255, 0.12);
 }
 
 .avatar-stack {
@@ -309,7 +321,12 @@ footer {
   font-size: 0.9rem;
   font-weight: 600;
   text-decoration: none;
-  transition: all 0.15s ease;
+  transition:
+    transform 0.35s var(--ease-smooth),
+    background-color 0.35s var(--ease-smooth),
+    border-color 0.35s var(--ease-smooth),
+    box-shadow 0.35s var(--ease-smooth),
+    opacity 0.35s var(--ease-smooth);
 }
 
 .btn-sm {
@@ -324,7 +341,9 @@ footer {
 }
 
 .btn-primary:hover {
-  opacity: 0.88;
+  opacity: 0.9;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(255, 255, 255, 0.14);
 }
 
 .btn-secondary {
@@ -336,6 +355,7 @@ footer {
 .btn-secondary:hover {
   border-color: var(--accent);
   background: var(--surface-hover);
+  transform: translateY(-2px);
 }
 
 /* TERMINAL CARD */
@@ -345,12 +365,16 @@ footer {
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color 0.4s var(--ease-smooth),
+    transform 0.4s var(--ease-smooth),
+    box-shadow 0.4s var(--ease-smooth);
 }
 
 .terminal-card:hover {
   border-color: var(--border-strong);
-  transform: translateY(-2px);
+  transform: translateY(-3px);
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
 }
 
 .terminal-card::before {
@@ -483,12 +507,18 @@ footer {
   border-radius: 14px;
   padding: 20px;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color 0.4s var(--ease-smooth),
+    background-color 0.4s var(--ease-smooth),
+    transform 0.4s var(--ease-smooth),
+    box-shadow 0.4s var(--ease-smooth);
 }
 
 .metric-card:hover {
   border-color: var(--border-strong);
-  transform: translateY(-2px);
+  background-color: var(--surface-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.6);
 }
 
 .metric-number {
@@ -520,12 +550,18 @@ footer {
   border-radius: 16px;
   padding: 24px;
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color 0.4s var(--ease-smooth),
+    background-color 0.4s var(--ease-smooth),
+    transform 0.4s var(--ease-smooth),
+    box-shadow 0.4s var(--ease-smooth);
 }
 
 .skill-card:hover {
   border-color: var(--border-strong);
-  transform: translateY(-2px);
+  background-color: var(--surface-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
 }
 
 .skill-card-head {
@@ -546,6 +582,12 @@ footer {
   border: 1px solid var(--border);
   font-size: 0.8rem;
   font-weight: 700;
+  transition: border-color 0.4s var(--ease-smooth), background-color 0.4s var(--ease-smooth);
+}
+
+.skill-card:hover .skill-icon {
+  border-color: var(--border-strong);
+  background: #1a1a22;
 }
 
 .skill-card h3 {
@@ -572,6 +614,12 @@ footer {
   background: #141419;
   border: 1px solid var(--border);
   color: #e4e4e7;
+  transition: border-color 0.3s var(--ease-smooth), background-color 0.3s var(--ease-smooth);
+}
+
+.tags span:hover {
+  border-color: var(--border-strong);
+  background: #1c1c24;
 }
 
 .tags span.tag-study {
@@ -579,7 +627,7 @@ footer {
   color: var(--muted);
 }
 
-/* TIMELINE (linha 2px com fade out + anel translúcido expansível + cards com borda RGB) */
+/* TIMELINE (linha 2px com fade out + anel translúcido expansível + cards com borda RGB suave) */
 .timeline {
   position: relative;
   padding-left: 32px;
@@ -619,7 +667,7 @@ footer {
   box-shadow: 0 0 0 3px var(--bg);
   transform: translateX(-50%);
   z-index: 2;
-  transition: background-color 0.25s ease;
+  transition: background-color 0.4s var(--ease-smooth);
 }
 
 .timeline-marker::after {
@@ -635,7 +683,9 @@ footer {
   opacity: 0;
   pointer-events: none;
   z-index: -1;
-  transition: transform 0.25s ease, opacity 0.25s ease;
+  transition:
+    transform 0.4s var(--ease-smooth),
+    opacity 0.4s var(--ease-smooth);
 }
 
 .timeline-item:hover .timeline-marker {
@@ -648,25 +698,47 @@ footer {
 }
 
 .timeline-content {
+  position: relative;
   background: var(--surface);
   border: 1px solid var(--border);
   border-top-color: rgba(255, 255, 255, 0.12);
   border-radius: 16px;
   padding: 24px;
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition:
+    transform 0.4s var(--ease-smooth),
+    background-color 0.4s var(--ease-smooth),
+    box-shadow 0.4s var(--ease-smooth);
+}
+
+/* Camada de borda RGB com fade suave de opacidade no hover */
+.timeline-content::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background-image: var(--rgb-gradient);
+  background-size: 200% 100%;
+  animation: rgb-flow 3.5s linear infinite;
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease-smooth);
 }
 
 .timeline-item:hover .timeline-content {
-  border-color: transparent;
-  background-image:
-    linear-gradient(var(--surface-hover), var(--surface-hover)),
-    var(--rgb-gradient);
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
-  background-size: 100% 100%, 200% 100%;
-  animation: rgb-flow 3.5s linear infinite;
-  transform: translateY(-2px);
+  background-color: var(--surface-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 20px 42px rgba(0, 0, 0, 0.62);
+}
+
+.timeline-item:hover .timeline-content::after {
+  opacity: 1;
 }
 
 .timeline-date {
@@ -717,12 +789,18 @@ footer {
   border-radius: 18px;
   padding: 28px;
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition:
+    border-color 0.4s var(--ease-smooth),
+    background-color 0.4s var(--ease-smooth),
+    transform 0.4s var(--ease-smooth),
+    box-shadow 0.4s var(--ease-smooth);
 }
 
 .project-card:hover {
   border-color: var(--border-strong);
-  transform: translateY(-2px);
+  background-color: var(--surface-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 22px 46px rgba(0, 0, 0, 0.65);
 }
 
 .project-card:first-child::before {
@@ -794,6 +872,11 @@ footer {
   border-radius: 12px;
   padding: 18px 20px;
   margin-bottom: 22px;
+  transition: border-color 0.4s var(--ease-smooth);
+}
+
+.project-card:hover .project-features {
+  border-color: rgba(255, 255, 255, 0.14);
 }
 
 .project-features h4 {
@@ -825,7 +908,7 @@ footer {
   flex-wrap: wrap;
 }
 
-/* CONTACT (ícones sem borda + contorno RGB no hover) */
+/* CONTACT (ícones sem borda + contorno RGB suave no hover) */
 .contact-box {
   text-align: center;
 }
@@ -854,6 +937,7 @@ footer {
 }
 
 .contact-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -868,20 +952,41 @@ footer {
   color: var(--text);
   cursor: pointer;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition:
+    transform 0.4s var(--ease-smooth),
+    background-color 0.4s var(--ease-smooth),
+    box-shadow 0.4s var(--ease-smooth);
   font-family: inherit;
 }
 
-.contact-card:hover {
-  border-color: transparent;
-  background-image:
-    linear-gradient(var(--surface-hover), var(--surface-hover)),
-    var(--rgb-gradient);
-  background-origin: border-box;
-  background-clip: padding-box, border-box;
-  background-size: 100% 100%, 200% 100%;
+/* Camada de borda RGB com fade suave de opacidade no hover */
+.contact-card::after {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1.5px;
+  background-image: var(--rgb-gradient);
+  background-size: 200% 100%;
   animation: rgb-flow 3.5s linear infinite;
-  transform: translateY(-2px);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s var(--ease-smooth);
+}
+
+.contact-card:hover {
+  background-color: var(--surface-hover);
+  transform: translateY(-3px);
+  box-shadow: 0 18px 38px rgba(0, 0, 0, 0.62);
+}
+
+.contact-card:hover::after {
+  opacity: 1;
 }
 
 .contact-icon {
@@ -894,6 +999,11 @@ footer {
   background: transparent;
   color: var(--text);
   margin-bottom: 2px;
+  transition: transform 0.4s var(--ease-smooth);
+}
+
+.contact-card:hover .contact-icon {
+  transform: translateY(-2px) scale(1.06);
 }
 
 .contact-label {
