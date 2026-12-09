@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luna Mazali // Software, Dados &amp; Machine Learning</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Barra de Navegação -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#topo" class="brand mono">luna@mazzali01<span class="cursor">:_</span></a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#sobre">Sobre</a>
+        <a href="#arsenal">Arsenal</a>
+        <a href="#trajetoria">Trajetória</a>
+        <a href="#projetos">Projetos</a>
+        <a href="#contato">Contato</a>
+      </nav>
+
+      <button class="menu-toggle mono" id="menu-toggle" aria-label="Abrir menu">MENU</button>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="status-pill mono">
+            <span class="pulse-dot"></span> SYSTEM.ONLINE // BC&amp;T_UFABC // DEV_&_DATA
+          </div>
+
+          <h1>Luna Mazali</h1>
+          <p class="hero-role">Desenvolvimento Backend, Engenharia de Dados &amp; Machine Learning</p>
+          <p class="hero-bio">
+            Graduanda em <strong>Ciência e Tecnologia na UFABC</strong> com ênfase em Computação e Ciência de Dados,
+            e estagiária em <strong>Dados &amp; IA no Itaú Unibanco</strong>. Uno base sólida em bancos relacionais e APIs
+            à modelagem matemática e aprendizado de máquina para resolver problemas reais.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#projetos" class="btn btn-primary">Ver Projetos</a>
+            <a href="https://github.com/mazzali01" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub @mazzali01 ↗</a>
+            <a href="https://linkedin.com/in/luna-mazali" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn ↗</a>
+          </div>
+        </div>
+
+        <!-- Card Terminal de Telemetria -->
+        <aside class="terminal-card mono">
+          <div class="terminal-header">
+            <div class="terminal-dots">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="terminal-title">luna@ufabc — zsh</span>
+          </div>
+          <div class="terminal-body">
+            <p><span class="t-prompt">$</span> whoami</p>
+            <p class="t-out">luna-mazali // interdisciplinary-dev</p>
+
+            <p><span class="t-prompt">$</span> cat focus.json</p>
+            <pre class="t-json">{
+  "target_role": "Dev Backend / Dados Jr",
+  "research": "IC em Machine Learning",
+  "core_stack": [
+    "Python", "SQL", "FastAPI",
+    "Pandas", "AWS Glue", "PuLP"
+  ],
+  "active_build": "PsyEngine (v0.2)"
+}</pre>
+            <p><span class="t-prompt">$</span> <span class="blink">█</span></p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 01 // SOBRE MIM -->
+    <section id="sobre" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index mono">01 // IDENTITY_LOG</span>
+          <h2>Sobre Mim</h2>
+        </div>
+
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              Iniciei minha formação técnica na <strong>ETEC</strong> e hoje curso o
+              <strong>Bacharelado em Ciência e Tecnologia (BC&amp;T) na UFABC</strong>, direcionando minha
+              grade para <strong>Ciência da Computação e Ciência de Dados</strong> — uma estrutura interdisciplinar
+              que conecta cálculo, álgebra linear, algoritmos e modelagem estatística.
+            </p>
+            <p>
+              Na prática profissional, construí experiência em <strong>desenvolvimento backend e bancos de dados</strong>,
+              atuando com <strong>PL/SQL avançado, Oracle DB, Oracle APEX</strong> e integração de <strong>APIs REST/JSON</strong>
+              para envio e validação de dados junto a órgãos governamentais.
+            </p>
+            <p>
+              Atualmente, como <strong>estagiária em Dados e IA no Itaú Unibanco</strong>, trabalho diariamente com
+              <strong>Python, SQL Analítico, Pandas, NumPy e AWS Glue</strong>, além de fluxos de engenharia assistidos por IA.
+              Meu próximo passo é atuar como <strong>Desenvolvedora Júnior (Backend/Dados)</strong> e iniciar pesquisa
+              em <strong>Machine Learning</strong>.
+            </p>
+          </div>
+
+          <div class="metrics-grid">
+            <div class="metric-card">
+              <span class="metric-number mono">UFABC</span>
+              <span class="metric-label">BC&amp;T • Computação &amp; Ciência de Dados</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-number mono">Itaú</span>
+              <span class="metric-label">Estágio em Dados, Python &amp; AWS</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-number mono">SQL + API</span>
+              <span class="metric-label">Base em Oracle, PL/SQL e Integrações JSON</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-number mono">ML / OR</span>
+              <span class="metric-label">Foco em Visão Computacional e Otimização</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 // ARSENAL -->
+    <section id="arsenal" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index mono">02 // ARSENAL_&_PROTOCOLS</span>
+          <h2>Tecnologias &amp; Competências</h2>
+        </div>
+
+        <div class="skills-grid">
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-icon mono">{ }</span>
+              <h3>Backend &amp; APIs</h3>
+            </div>
+            <p>Construção de serviços RESTful, validação de contratos JSON e integração de sistemas.</p>
+            <div class="tags">
+              <span>Python</span>
+              <span>FastAPI</span>
+              <span>REST APIs</span>
+              <span>JSON</span>
+              <span>Java</span>
+              <span>JavaScript</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-icon mono">∑(x)</span>
+              <h3>Dados, ML &amp; Otimização</h3>
+            </div>
+            <p>Manipulação vetorial, modelagem matemática de restrições e aprendizado de máquina.</p>
+            <div class="tags">
+              <span>Pandas</span>
+              <span>NumPy</span>
+              <span>PuLP</span>
+              <span>PyTorch</span>
+              <span>Scikit-Learn</span>
+              <span>ETL</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-icon mono">[DB]</span>
+              <h3>Bancos de Dados &amp; Cloud</h3>
+            </div>
+            <p>Modelagem relacional, consultas analíticas, procedures e pipelines em nuvem.</p>
+            <div class="tags">
+              <span>SQL Analítico</span>
+              <span>PL/SQL</span>
+              <span>Oracle DB</span>
+              <span>PostgreSQL</span>
+              <span>pgvector</span>
+              <span>SQLite</span>
+              <span>AWS Glue</span>
+            </div>
+          </article>
+
+          <article class="skill-card">
+            <div class="skill-card-head">
+              <span class="skill-icon mono">&gt;_</span>
+              <h3>Engenharia &amp; Em Estudo</h3>
+            </div>
+            <p>Versionamento, automação de testes, containers e aprofundamento teórico contínuo.</p>
+            <div class="tags">
+              <span>Git &amp; GitHub</span>
+              <span>Docker</span>
+              <span>Pytest</span>
+              <span>Linux</span>
+              <span>Devin / AI Workflows</span>
+              <span class="tag-study">Estudando: Visão Computacional</span>
+              <span class="tag-study">Estudando: Pesquisa Operacional</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 // TRAJETÓRIA -->
+    <section id="trajetoria" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index mono">03 // EXECUTION_TIMELINE</span>
+          <h2>Formação &amp; Experiência</h2>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+              <span class="timeline-date mono">ATUAL</span>
+              <h3>Estagiária em Dados &amp; Inteligência Artificial</h3>
+              <p class="timeline-org">Itaú Unibanco</p>
+              <ul>
+                <li>Desenvolvimento de pipelines e rotinas analíticas com <strong>Python, Pandas, NumPy e SQL Analítico</strong>.</li>
+                <li>Orquestração e tratamento de fluxos de dados em ambiente AWS utilizando <strong>AWS Glue</strong>.</li>
+                <li>Aceleração de entregas e revisão de código com fluxos de engenharia assistidos por IA (<strong>Devin</strong>).</li>
+              </ul>
+              <div class="tags">
+                <span>Python</span><span>AWS Glue</span><span>SQL Analítico</span><span>Pandas</span><span>NumPy</span><span>Devin</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+              <span class="timeline-date mono">EXPERIÊNCIA ANTERIOR</span>
+              <h3>Desenvolvimento Backend &amp; Banco de Dados</h3>
+              <p class="timeline-org">Desosp // Sistemas Corporativos &amp; Integrações</p>
+              <ul>
+                <li>Desenvolvimento de regras de negócio, procedures e consultas otimizadas em <strong>Oracle DB e PL/SQL</strong>.</li>
+                <li>Implementação de serviços e <strong>APIs de integração via JSON</strong> para envio e recebimento de informações com órgãos governamentais (sistema Colare).</li>
+                <li>Criação e estilização de interfaces de aplicação em <strong>Oracle APEX</strong> com CSS customizado.</li>
+              </ul>
+              <div class="tags">
+                <span>PL/SQL</span><span>Oracle DB</span><span>APIs JSON</span><span>Oracle APEX</span><span>CSS</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+              <span class="timeline-date mono">JUN 2025 — PRESENTE</span>
+              <h3>Bacharelado em Ciência e Tecnologia (BC&amp;T)</h3>
+              <p class="timeline-org">Universidade Federal do ABC (UFABC) — Campus Santo André</p>
+              <ul>
+                <li>Formação interdisciplinar com ênfase direcionada para <strong>Ciência da Computação e Ciência de Dados</strong>.</li>
+                <li>Base matemática em álgebra linear, cálculo, probabilidade e programação estruturada.</li>
+                <li>Direcionamento acadêmico para <strong>Iniciação Científica em Machine Learning</strong>.</li>
+              </ul>
+              <div class="tags">
+                <span>Ciência da Computação</span><span>Ciência de Dados</span><span>Machine Learning</span><span>UFABC</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-marker"></div>
+            <div class="timeline-content">
+              <span class="timeline-date mono">CONCLUÍDO EM JUL 2024</span>
+              <h3>Ensino Médio Técnico</h3>
+              <p class="timeline-org">ETEC — Escola Técnica Estadual</p>
+              <ul>
+                <li>Formação técnica com fundamentos em lógica de programação, modelagem relacional e desenvolvimento web (HTML, CSS, JavaScript e banco de dados).</li>
+                <li>Desenvolvimento e publicação do Trabalho de Conclusão de Curso (TCC) com hospedagem web.</li>
+              </ul>
+              <div class="tags">
+                <span>Lógica de Programação</span><span>HTML/CSS/JS</span><span>SQL</span><span>TCC</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 // PROJETOS -->
+    <section id="projetos" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-index mono">04 // ACTIVE_DEPLOYMENTS</span>
+          <h2>Projetos em Destaque</h2>
+        </div>
+
+        <div class="projects-stack">
+          <!-- Projeto 1: PsyEngine -->
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-category mono">BACKEND &amp; PESQUISA OPERACIONAL</span>
+              <span class="project-badge badge-active mono">● EM CONSTRUÇÃO</span>
+            </div>
+
+            <h3>PsyEngine // Clinical Schedule &amp; Pricing</h3>
+            <p class="project-lead">
+              Motor backend e interface operacional para gestão de grade clínica de psicologia, prevenção de colisões
+              de horário e otimização matemática da agenda semanal.
+            </p>
+            <p class="project-desc">
+              Desenvolvido para resolver gargalos reais de consultórios clínicos, como atendimentos semanais vs. quinzenais,
+              janelas ociosas entre sessões e sustentabilidade financeira de vagas sociais. A API valida sobreposições
+              em intervalos de 50 minutos antes da persistência e utiliza programação linear inteira para reorganizar horários.
+            </p>
+
+            <div class="project-features">
+              <h4 class="mono">Arquitetura &amp; Funcionalidades</h4>
+              <ul>
+                <li>API RESTful em <strong>FastAPI</strong> com validação de contratos via Pydantic e persistência relacional em SQLAlchemy/SQLite.</li>
+                <li>Trava transacional de conflitos (HTTP 409) calculando carga semanal (1.0 para semanal, 0.5 para quinzenal).</li>
+                <li>Otimizador matemático com <strong>PuLP (Solver CBC)</strong> para eliminar colisões e compactar horários livres.</li>
+                <li>Grade visual semanal interativa conectada ao servidor com preenchimento rápido de slots vazios.</li>
+              </ul>
+            </div>
+
+            <div class="project-footer">
+              <div class="tags">
+                <span>Python</span>
+                <span>FastAPI</span>
+                <span>PuLP</span>
+                <span>SQLAlchemy</span>
+                <span>SQLite</span>
+                <span>JavaScript</span>
+              </div>
+              <a href="https://github.com/mazzali01/psy-engine" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+                Ver no GitHub ↗
+              </a>
+            </div>
+          </article>
+
+          <!-- Projeto 2: Besouros -->
+          <article class="project-card">
+            <div class="project-top">
+              <span class="project-category mono">VISÃO COMPUTACIONAL &amp; BANCO DE DADOS</span>
+              <span class="project-badge badge-roadmap mono">○ ARQUITETURA &amp; ROADMAP</span>
+            </div>
+
+            <h3>Coleoptera Vision &amp; Taxonomy DB</h3>
+            <p class="project-lead">
+              Sistema de identificação de besouros por imagem via Transfer Learning integrado a um banco de dados
+              relacional taxonômico e busca por similaridade vetorial.
+            </p>
+            <p class="project-desc">
+              Projeto concebido para unir engenharia de dados não estruturados e ciência de dados aplicada. Em vez de
+              retornar apenas um rótulo isolado, o sistema combina classificação por redes convolucionais com recuperação
+              de espécimes visualmente semelhantes e metadados hierárquicos completos.
+            </p>
+
+            <div class="project-features">
+              <h4 class="mono">Arquitetura &amp; Funcionalidades</h4>
+              <ul>
+                <li>Modelagem hierárquica da árvore taxonômica (<em>Ordem &gt; Família &gt; Gênero &gt; Espécie</em>) no <strong>PostgreSQL</strong>.</li>
+                <li>Classificação de imagens com <strong>PyTorch</strong> (Transfer Learning) e registro de score de confiança da predição.</li>
+                <li>Indexação de embeddings visuais com <strong>pgvector</strong> para consulta por similaridade morfológica.</li>
+                <li>Pipeline de ingestão e limpeza de metadados abertos utilizando <strong>Pandas</strong> e endpoints em FastAPI.</li>
+              </ul>
+            </div>
+
+            <div class="project-footer">
+              <div class="tags">
+                <span>Python</span>
+                <span>PyTorch</span>
+                <span>PostgreSQL</span>
+                <span>pgvector</span>
+                <span>Pandas</span>
+                <span>FastAPI</span>
+              </div>
+              <a href="https://github.com/mazzali01" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">
+                Perfil GitHub ↗
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 // CONTATO -->
+    <section id="contato" class="section">
+      <div class="container contact-box">
+        <span class="section-index mono">05 // HANDSHAKE</span>
+        <h2>Vamos conversar?</h2>
+        <p>
+          Aberta a oportunidades de <strong>Desenvolvimento Júnior (Backend / Dados)</strong>,
+          <strong>Iniciação Científica em Machine Learning</strong> e colaborações técnicas.
+        </p>
+
+        <div class="contact-cards">
+          <button type="button" id="copy-email-btn" class="contact-card" data-email="mazaliluna@gmail.com">
+            <span class="contact-label mono">E-MAIL (CLIQUE PARA COPIAR)</span>
+            <strong id="email-text">mazaliluna@gmail.com</strong>
+          </button>
+
+          <a href="https://linkedin.com/in/luna-mazali" target="_blank" rel="noopener noreferrer" class="contact-card">
+            <span class="contact-label mono">LINKEDIN</span>
+            <strong>/in/luna-mazali ↗</strong>
+          </a>
+
+          <a href="https://github.com/mazzali01" target="_blank" rel="noopener noreferrer" class="contact-card">
+            <span class="contact-label mono">GITHUB</span>
+            <strong>@mazzali01 ↗</strong>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span class="mono">luna@mazzali01 // BC&amp;T UFABC</span>
+      <span class="muted">Construído com HTML, CSS e JavaScript puro • Hospedado no GitHub Pages</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
