@@ -10,7 +10,9 @@
   --subtle: #71717a;
   --accent: #ffffff;
   --hover-speed: 0.55s;
+  --hover-speed-sm: 0.25s;
   --ease-smooth: cubic-bezier(0.25, 0.1, 0.25, 1);
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
   --rgb-gradient: linear-gradient(
     90deg,
     #ff0055 0%,
@@ -327,11 +329,11 @@ footer {
   font-weight: 600;
   text-decoration: none;
   transition:
-    transform 0.45s var(--ease-smooth),
-    background-color 0.45s var(--ease-smooth),
-    border-color 0.45s var(--ease-smooth),
-    box-shadow 0.45s var(--ease-smooth),
-    opacity 0.45s var(--ease-smooth);
+    transform var(--hover-speed-sm) var(--ease-snappy),
+    background-color var(--hover-speed-sm) var(--ease-snappy),
+    border-color var(--hover-speed-sm) var(--ease-snappy),
+    box-shadow var(--hover-speed-sm) var(--ease-snappy),
+    opacity var(--hover-speed-sm) var(--ease-snappy);
 }
 
 .btn-sm {
@@ -514,10 +516,10 @@ footer {
   padding: 20px;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
   transition:
-    border-color var(--hover-speed) var(--ease-smooth),
-    background-color var(--hover-speed) var(--ease-smooth),
-    transform var(--hover-speed) var(--ease-smooth),
-    box-shadow var(--hover-speed) var(--ease-smooth);
+    border-color var(--hover-speed-sm) var(--ease-snappy),
+    background-color var(--hover-speed-sm) var(--ease-snappy),
+    transform var(--hover-speed-sm) var(--ease-snappy),
+    box-shadow var(--hover-speed-sm) var(--ease-snappy);
 }
 
 .metric-card::after {
@@ -539,7 +541,7 @@ footer {
   mask-composite: exclude;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.6s var(--ease-smooth);
+  transition: opacity var(--hover-speed-sm) var(--ease-snappy);
 }
 
 .metric-card:hover {
@@ -649,8 +651,8 @@ footer {
   border: 1px solid var(--border);
   color: #e4e4e7;
   transition:
-    border-color 0.4s var(--ease-smooth),
-    background-color 0.4s var(--ease-smooth);
+    border-color var(--hover-speed-sm) var(--ease-snappy),
+    background-color var(--hover-speed-sm) var(--ease-snappy);
 }
 
 .tags span:hover {
@@ -993,10 +995,10 @@ footer {
   cursor: pointer;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
   transition:
-    border-color var(--hover-speed) var(--ease-smooth),
-    transform var(--hover-speed) var(--ease-smooth),
-    background-color var(--hover-speed) var(--ease-smooth),
-    box-shadow var(--hover-speed) var(--ease-smooth);
+    border-color var(--hover-speed-sm) var(--ease-snappy),
+    transform var(--hover-speed-sm) var(--ease-snappy),
+    background-color var(--hover-speed-sm) var(--ease-snappy),
+    box-shadow var(--hover-speed-sm) var(--ease-snappy);
   font-family: inherit;
 }
 
@@ -1019,7 +1021,7 @@ footer {
   mask-composite: exclude;
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.6s var(--ease-smooth);
+  transition: opacity var(--hover-speed-sm) var(--ease-snappy);
 }
 
 .contact-card:hover {
@@ -1043,7 +1045,7 @@ footer {
   background: transparent;
   color: var(--text);
   margin-bottom: 2px;
-  transition: transform var(--hover-speed) var(--ease-smooth);
+  transition: transform var(--hover-speed-sm) var(--ease-snappy);
 }
 
 .contact-card:hover .contact-icon {
