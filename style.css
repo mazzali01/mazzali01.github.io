@@ -338,7 +338,7 @@ footer {
   background: var(--surface-hover);
 }
 
-/* TERMINAL CARD (com destaque no hover) */
+/* TERMINAL CARD */
 .terminal-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -476,7 +476,6 @@ footer {
   gap: 14px;
 }
 
-/* Metric cards (com destaque no hover) */
 .metric-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -580,10 +579,10 @@ footer {
   color: var(--muted);
 }
 
-/* TIMELINE (linha com fade out nas pontas + bolinha acende no hover) */
+/* TIMELINE (linha 2px com fade out + bolinha centralizada e destaque sólido) */
 .timeline {
   position: relative;
-  padding-left: 28px;
+  padding-left: 32px;
   display: flex;
   flex-direction: column;
   gap: 32px;
@@ -595,7 +594,7 @@ footer {
   left: 0;
   top: -14px;
   bottom: -14px;
-  width: 1px;
+  width: 2px;
   background: linear-gradient(
     to bottom,
     transparent 0%,
@@ -609,22 +608,23 @@ footer {
   position: relative;
 }
 
+/* Centro da linha está em x = 1px (32px - 31px = 1px) */
 .timeline-marker {
   position: absolute;
-  left: -33.5px;
+  left: -31px;
   top: 26px;
-  width: 11px;
-  height: 11px;
+  width: 12px;
+  height: 12px;
   border-radius: 50%;
-  background: #71717a;
-  border: 2px solid var(--bg);
-  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  background: #52525b;
+  transform: translateX(-50%);
+  transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
+/* Destaque sólido puro no hover (sem gradiente ou brilho difuso) */
 .timeline-item:hover .timeline-marker {
   background: #ffffff;
-  transform: scale(1.35);
-  box-shadow: 0 0 14px rgba(255, 255, 255, 0.85);
+  transform: translateX(-50%) scale(1.3);
 }
 
 .timeline-content {
@@ -634,11 +634,19 @@ footer {
   border-radius: 16px;
   padding: 24px;
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
+/* Borda RGB animada no hover da etapa da trajetória */
 .timeline-item:hover .timeline-content {
-  border-color: var(--border-strong);
+  border-color: transparent;
+  background-image:
+    linear-gradient(var(--surface-hover), var(--surface-hover)),
+    var(--rgb-gradient);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  background-size: 100% 100%, 200% 100%;
+  animation: rgb-flow 3.5s linear infinite;
   transform: translateY(-2px);
 }
 
@@ -798,7 +806,7 @@ footer {
   flex-wrap: wrap;
 }
 
-/* CONTACT (com ícones) */
+/* CONTACT (ícones sem borda + contorno RGB no hover) */
 .contact-box {
   text-align: center;
 }
@@ -841,13 +849,19 @@ footer {
   color: var(--text);
   cursor: pointer;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease;
   font-family: inherit;
 }
 
 .contact-card:hover {
-  border-color: var(--accent);
-  background: var(--surface-hover);
+  border-color: transparent;
+  background-image:
+    linear-gradient(var(--surface-hover), var(--surface-hover)),
+    var(--rgb-gradient);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  background-size: 100% 100%, 200% 100%;
+  animation: rgb-flow 3.5s linear infinite;
   transform: translateY(-2px);
 }
 
@@ -855,19 +869,12 @@ footer {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 10px;
-  background: #141419;
-  border: 1px solid var(--border);
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
   color: var(--text);
   margin-bottom: 2px;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.contact-card:hover .contact-icon {
-  border-color: var(--border-strong);
-  background: #1c1c24;
 }
 
 .contact-label {

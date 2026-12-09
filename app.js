@@ -54,7 +54,7 @@ if (copyEmailBtn && emailText) {
   });
 }
 
-// Transição fade contínua entre perfil.jpeg -> perfil1.jpeg -> perfil2.jpg -> perfil1.jpeg
+// Transição fade contínua entre perfil.jpeg -> perfil1.jpeg -> perfil2.jpeg -> perfil1.jpeg
 const avatarImgs = Array.from(document.querySelectorAll(".avatar-img"));
 const avatarFallback = document.getElementById("avatar-fallback");
 
