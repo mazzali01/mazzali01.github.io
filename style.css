@@ -43,7 +43,6 @@ body {
 
 /* =========================================================
    CAMADA DE FUNDO: MATRIZ PONTILHADA + HALO LUNAR + LUZ DO MOUSE
-   (Fica em z-index: 0, atrás dos cards e da foto)
    ========================================================= */
 body::before {
   content: "";
@@ -71,7 +70,6 @@ body::after {
   );
 }
 
-/* Garante que o conteúdo fique acima da luz de fundo */
 main,
 footer {
   position: relative;
@@ -89,7 +87,7 @@ footer {
 }
 
 /* =========================================================
-   ANIMAÇÃO RGB ESTILO TECLADO GAMER (4 PONTOS TESTÁVEIS)
+   ANIMAÇÃO RGB ESTILO TECLADO GAMER
    ========================================================= */
 @keyframes rgb-flow {
   0% {
@@ -110,7 +108,6 @@ footer {
   border-bottom: 1px solid var(--border);
 }
 
-/* RGB 1: Linha fina na base da barra de navegação */
 .navbar::after {
   content: "";
   position: absolute;
@@ -191,13 +188,13 @@ footer {
   margin-bottom: 18px;
 }
 
-/* Aro monocromático limpo ao redor da foto (sem RGB) */
+/* Borda branca sólida na foto */
 .avatar-ring {
   width: 96px;
   height: 96px;
   border-radius: 50%;
   padding: 3px;
-  background: linear-gradient(135deg, #ffffff 0%, #3f3f46 100%);
+  background: #ffffff;
   flex-shrink: 0;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.65);
 }
@@ -341,16 +338,21 @@ footer {
   background: var(--surface-hover);
 }
 
-/* TERMINAL CARD */
+/* TERMINAL CARD (com destaque no hover) */
 .terminal-card {
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: 16px;
   overflow: hidden;
   box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
-/* RGB 2: Faixa no topo do card de terminal */
+.terminal-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+}
+
 .terminal-card::before {
   content: "";
   display: block;
@@ -474,6 +476,7 @@ footer {
   gap: 14px;
 }
 
+/* Metric cards (com destaque no hover) */
 .metric-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -481,6 +484,12 @@ footer {
   border-radius: 14px;
   padding: 20px;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.metric-card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
 }
 
 .metric-number {
@@ -512,7 +521,7 @@ footer {
   border-radius: 16px;
   padding: 24px;
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
-  transition: border-color 0.2s, transform 0.2s;
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .skill-card:hover {
@@ -571,14 +580,29 @@ footer {
   color: var(--muted);
 }
 
-/* TIMELINE */
+/* TIMELINE (linha com fade out nas pontas + bolinha acende no hover) */
 .timeline {
   position: relative;
-  padding-left: 26px;
-  border-left: 1px solid var(--border);
+  padding-left: 28px;
   display: flex;
   flex-direction: column;
   gap: 32px;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: -14px;
+  bottom: -14px;
+  width: 1px;
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    var(--border-strong) 56px,
+    var(--border-strong) calc(100% - 56px),
+    transparent 100%
+  );
 }
 
 .timeline-item {
@@ -587,13 +611,20 @@ footer {
 
 .timeline-marker {
   position: absolute;
-  left: -32px;
-  top: 6px;
+  left: -33.5px;
+  top: 26px;
   width: 11px;
   height: 11px;
   border-radius: 50%;
-  background: var(--accent);
+  background: #71717a;
   border: 2px solid var(--bg);
+  transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.timeline-item:hover .timeline-marker {
+  background: #ffffff;
+  transform: scale(1.35);
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.85);
 }
 
 .timeline-content {
@@ -603,6 +634,12 @@ footer {
   border-radius: 16px;
   padding: 24px;
   box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.timeline-item:hover .timeline-content {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
 }
 
 .timeline-date {
@@ -653,14 +690,14 @@ footer {
   border-radius: 18px;
   padding: 28px;
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.5);
-  transition: border-color 0.2s;
+  transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
 .project-card:hover {
   border-color: var(--border-strong);
+  transform: translateY(-2px);
 }
 
-/* RGB 3: Faixa superior no card do projeto em destaque (PsyEngine) */
 .project-card:first-child::before {
   content: "";
   position: absolute;
@@ -761,7 +798,7 @@ footer {
   flex-wrap: wrap;
 }
 
-/* CONTACT */
+/* CONTACT (com ícones) */
 .contact-box {
   text-align: center;
 }
@@ -790,16 +827,21 @@ footer {
 }
 
 .contact-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-top-color: rgba(255, 255, 255, 0.12);
   border-radius: 14px;
-  padding: 20px 16px;
+  padding: 22px 16px;
   text-decoration: none;
   color: var(--text);
   cursor: pointer;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
-  transition: border-color 0.15s, background-color 0.15s, transform 0.15s;
+  transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
   font-family: inherit;
 }
 
@@ -809,11 +851,29 @@ footer {
   transform: translateY(-2px);
 }
 
+.contact-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: #141419;
+  border: 1px solid var(--border);
+  color: var(--text);
+  margin-bottom: 2px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.contact-card:hover .contact-icon {
+  border-color: var(--border-strong);
+  background: #1c1c24;
+}
+
 .contact-label {
   display: block;
   font-size: 0.68rem;
   color: var(--subtle);
-  margin-bottom: 6px;
 }
 
 .contact-card strong {
@@ -828,7 +888,6 @@ footer {
   background: #040406;
 }
 
-/* RGB 4: Linha fina no topo do rodapé */
 .footer::before {
   content: "";
   position: absolute;
