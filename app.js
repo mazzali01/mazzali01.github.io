@@ -1,3 +1,26 @@
+// Luz de fundo que segue o mouse suavemente
+let targetX = window.innerWidth * 0.5;
+let targetY = window.innerHeight * 0.35;
+let currentX = targetX;
+let currentY = targetY;
+
+window.addEventListener("mousemove", (e) => {
+  targetX = e.clientX;
+  targetY = e.clientY;
+});
+
+function animateMouseGlow() {
+  currentX += (targetX - currentX) * 0.14;
+  currentY += (targetY - currentY) * 0.14;
+
+  document.documentElement.style.setProperty("--mouse-x", `${currentX.toFixed(1)}px`);
+  document.documentElement.style.setProperty("--mouse-y", `${currentY.toFixed(1)}px`);
+
+  requestAnimationFrame(animateMouseGlow);
+}
+
+animateMouseGlow();
+
 // Menu mobile
 const menuToggle = document.getElementById("menu-toggle");
 const navLinks = document.getElementById("nav-links");
@@ -31,7 +54,7 @@ if (copyEmailBtn && emailText) {
   });
 }
 
-// Transição fade entre perfil.jpeg -> perfil1.jpeg -> perfil2.jpg -> perfil1.jpeg
+// Transição fade contínua entre perfil.jpeg -> perfil1.jpeg -> perfil2.jpg -> perfil1.jpeg
 const avatarImgs = Array.from(document.querySelectorAll(".avatar-img"));
 const avatarFallback = document.getElementById("avatar-fallback");
 
@@ -49,7 +72,6 @@ if (avatarImgs.length > 0) {
     });
   });
 
-  // Sequência garantida: 0 -> 1 -> 2 -> 1 -> (repete 0)
   const sequence = [0, 1, 2, 1];
   let step = 0;
 

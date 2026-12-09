@@ -9,6 +9,16 @@
   --muted: #a1a1aa;
   --subtle: #71717a;
   --accent: #ffffff;
+  --rgb-gradient: linear-gradient(
+    90deg,
+    #ff0055 0%,
+    #ff8800 17%,
+    #ffee00 33%,
+    #00ff88 50%,
+    #00ccff 67%,
+    #8b5cf6 83%,
+    #ff0055 100%
+  );
 }
 
 * {
@@ -778,4 +788,107 @@ body {
     width: 84px;
     height: 84px;
   }
+}
+
+/* =========================================================
+   LUZ DE FUNDO QUE SEGUE O MOUSE
+   ========================================================= */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  background: radial-gradient(
+    620px circle at var(--mouse-x, 50vw) var(--mouse-y, 35vh),
+    rgba(255, 255, 255, 0.065),
+    rgba(139, 92, 246, 0.035) 35%,
+    transparent 70%
+  );
+}
+
+/* =========================================================
+   ANIMAÇÃO RGB ESTILO TECLADO GAMER (5 PONTOS TESTÁVEIS)
+   ========================================================= */
+@keyframes rgb-flow {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 200% 50%;
+  }
+}
+
+/* RGB 1: Linha fina na base da barra de navegação */
+.navbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background-image: var(--rgb-gradient);
+  background-size: 200% 100%;
+  background-repeat: repeat-x;
+  animation: rgb-flow 5s linear infinite;
+  opacity: 0.9;
+}
+
+/* RGB 2: Aro circular animado ao redor da foto */
+.avatar-ring {
+  background-image: var(--rgb-gradient);
+  background-size: 200% 100%;
+  background-repeat: repeat-x;
+  animation: rgb-flow 4s linear infinite;
+  box-shadow: 0 0 22px rgba(0, 204, 255, 0.14);
+}
+
+/* RGB 3: Faixa no topo do card de terminal */
+.terminal-card::before {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 2px;
+  background-image: var(--rgb-gradient);
+  background-size: 200% 100%;
+  background-repeat: repeat-x;
+  animation: rgb-flow 5s linear infinite;
+}
+
+/* RGB 4: Faixa superior no card do projeto em destaque (PsyEngine) */
+.project-card:first-child {
+  position: relative;
+  overflow: hidden;
+}
+
+.project-card:first-child::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-image: var(--rgb-gradient);
+  background-size: 200% 100%;
+  background-repeat: repeat-x;
+  animation: rgb-flow 5s linear infinite;
+}
+
+/* RGB 5: Linha fina no topo do rodapé */
+.footer {
+  position: relative;
+}
+
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-image: var(--rgb-gradient);
+  background-size: 200% 100%;
+  background-repeat: repeat-x;
+  animation: rgb-flow 5s linear infinite;
+  opacity: 0.85;
 }
